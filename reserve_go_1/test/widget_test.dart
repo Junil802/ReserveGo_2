@@ -9,11 +9,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:reserve_go_1/main.dart';
+import 'package:reserve_go_1/lib/features/order/domain/repositories/order_repository.dart';
+
+// MockOrderRepository to use in tests
+class MockOrderRepository implements OrderRepository {
+  @override
+  noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
+    final mockOrderRepository = MockOrderRepository();
+
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(MyApp(orderRepository: mockOrderRepository));
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);
